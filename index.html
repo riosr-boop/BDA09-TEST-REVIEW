@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBA — English Test</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --navy: #1a2e4a;
+    --blue: #1e5fa8;
+    --blue-light: #dbeafe;
+    --blue-mid: #3b7dd8;
+    --gold: #c8943a;
+    --gold-light: #fef3cd;
+    --red: #c0392b;
+    --green: #1a7a4a;
+    --green-light: #d1fae5;
+    --gray-100: #f5f5f3;
+    --gray-200: #e8e7e3;
+    --gray-400: #9e9c96;
+    --gray-600: #6b6965;
+    --gray-800: #2c2b28;
+    --border: 1px solid #d0cecc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--gray-800);
+    background: #ede9e4;
+    padding: 24px 16px 60px;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.12);
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 28px 36px 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .header-left h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
+  }
+  .header-left p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 3px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 260px;
+  }
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+  .info-row span { white-space: nowrap; }
+  .info-line {
+    flex: 1;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+    min-width: 100px;
+    height: 18px;
+  }
+
+  /* SCORE BAND */
+  .score-band {
+    background: var(--blue);
+    padding: 8px 36px;
+    display: flex;
+    gap: 28px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.75);
+  }
+  .score-band strong { color: #fff; }
+
+  /* BODY */
+  .body { padding: 32px 36px 40px; }
+
+  /* DIRECTIONS */
+  .directions-box {
+    background: var(--gray-100);
+    border-left: 4px solid var(--blue);
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    border-radius: 0 4px 4px 0;
+  }
+  .directions-box .dir-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .directions-box p {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.55;
+  }
+
+  /* EXAMPLE BOX */
+  .example-box {
+    border: var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    background: #fff;
+  }
+  .example-box .ex-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 10px;
+  }
+  .example-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .ex-col { font-size: 13px; }
+  .ex-col .ex-q { margin-bottom: 8px; font-weight: 500; }
+  .ex-col .ex-options { display: flex; flex-direction: column; gap: 3px; padding-left: 12px; }
+  .ex-col .ex-correct {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--navy);
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+  }
+  .subsection-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 24px 0 14px;
+  }
+
+  /* QUESTION */
+  .question-block {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--gray-200);
+  }
+  .question-block:last-child { border-bottom: none; }
+
+  .q-header {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-pts {
+    font-size: 10.5px;
+    color: var(--gold);
+    font-weight: 600;
+    background: var(--gold-light);
+    padding: 2px 6px;
+    border-radius: 10px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .q-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-800);
+    flex: 1;
+    line-height: 1.55;
+  }
+  .q-text em { font-style: normal; font-weight: 400; color: var(--gray-600); font-size: 13px; }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 6px; padding-left: 32px; }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 7px 10px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 13.5px;
+  }
+  .option-label:hover { background: var(--blue-light); border-color: #b5cff5; }
+  .option-label input[type="radio"] { accent-color: var(--blue); margin-top: 2px; flex-shrink: 0; }
+  .option-letter {
+    font-weight: 600;
+    color: var(--gray-400);
+    font-size: 12px;
+    min-width: 14px;
+    margin-top: 1px;
+  }
+
+  /* Feedback */
+  .option-label.correct   { background: var(--green-light) !important; border-color: #6ee7b7 !important; }
+  .option-label.incorrect { background: #fee2e2 !important; border-color: #fca5a5 !important; }
+  .option-label.show-correct { background: var(--green-light) !important; border-color: #6ee7b7 !important; }
+
+  /* WRITTEN EXPRESSION underline helper */
+  .we-sentence {
+    font-size: 14px;
+    line-height: 2;
+    padding-left: 32px;
+    margin-bottom: 10px;
+    color: var(--gray-800);
+  }
+  .ul { text-decoration: underline; text-decoration-style: solid; }
+  .ul-letter {
+    font-size: 10px;
+    color: var(--blue);
+    font-weight: 700;
+    vertical-align: super;
+    margin-left: 1px;
+  }
+
+  /* READING */
+  .reading-passage {
+    background: var(--gray-100);
+    border: var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--gray-800);
+  }
+  .reading-passage h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+  .reading-passage h3 small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gray-400);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .reading-passage p { margin-bottom: 10px; }
+  .reading-passage p:last-child { margin-bottom: 0; }
+
+  /* DIALOGUE */
+  .dialogue-box {
+    background: var(--blue-light);
+    border: 1px solid #b5cff5;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    padding-left: 32px;
+    line-height: 1.7;
+  }
+  .dialogue-box .speaker { font-weight: 600; color: var(--navy); }
+  .dialogue-box .blank { font-style: italic; color: var(--gray-400); }
+
+  /* DIVIDER */
+  .section-divider {
+    border: none;
+    border-top: 3px double var(--gray-200);
+    margin: 36px 0;
+  }
+
+  /* SCORE AREA */
+  .score-area {
+    margin-top: 36px;
+    padding: 24px;
+    background: var(--gray-100);
+    border-radius: 8px;
+    text-align: center;
+    border: var(--border);
+  }
+  .score-result {
+    display: none;
+    margin-top: 20px;
+  }
+  .score-result.visible { display: block; }
+  .score-number {
+    font-family: 'Source Serif 4', serif;
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .score-fraction {
+    font-size: 16px;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+  .score-grade {
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .grade-a { background: var(--green-light); color: var(--green); }
+  .grade-b { background: #dbeafe; color: var(--blue); }
+  .grade-c { background: var(--gold-light); color: #7a5a10; }
+  .grade-d { background: #fee2e2; color: var(--red); }
+
+  .breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .breakdown-item {
+    font-size: 12px;
+    color: var(--gray-600);
+    background: #fff;
+    border: var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+  .breakdown-item strong { display: block; font-size: 18px; color: var(--navy); }
+
+  /* BUTTONS */
+  .btn-submit {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 12px 36px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.02em;
+    transition: background 0.15s;
+  }
+  .btn-submit:hover { background: var(--navy); }
+  .btn-reset {
+    background: transparent;
+    color: var(--gray-600);
+    border: var(--border);
+    padding: 10px 24px;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    margin-left: 10px;
+    transition: background 0.15s;
+  }
+  .btn-reset:hover { background: var(--gray-200); }
+
+  .footer-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; }
+    .btn-submit, .btn-reset, .score-area { display: none; }
+    .option-label { border: 1px solid var(--gray-200) !important; background: white !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Centro Boliviano Americano</h1>
+      <p>English Language Test — Units 3 &amp; 4</p>
+    </div>
+    <div class="header-right">
+      <div class="info-row"><span>Name</span><div class="info-line"></div></div>
+      <div class="info-row"><span>Date</span><div class="info-line"></div><span>Score</span><div class="info-line" style="min-width:60px"></div></div>
+      <div class="info-row"><span>Teacher</span><div class="info-line"></div></div>
+    </div>
+  </div>
+  <div class="score-band">
+    <span>Structure &amp; Vocabulary: <strong>19.5 pts</strong></span>
+    <span>Written Expression: <strong>10.5 pts</strong></span>
+    <span>Reading: <strong>10 pts</strong></span>
+    <span>Total: <strong>40 pts</strong></span>
+  </div>
+
+  <div class="body">
+
+    <!-- ============================
+         SECTION I: STRUCTURE & VOC
+         ============================ -->
+    <div class="section-title">I. Structure and Vocabulary</div>
+
+    <div class="directions-box">
+      <div class="dir-label">Directions</div>
+      <p>These questions are incomplete sentences. Below, there are four words or phrases, marked (A), (B), (C), and (D). Choose the <strong>one word or phrase</strong> that best completes the sentence.</p>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example</div>
+      <div class="example-cols">
+        <div class="ex-col">
+          <div class="ex-q">Structure: &nbsp; I _______ a student.</div>
+          <div class="ex-options">
+            <span>a) are</span><span>b) is</span><span>c) am</span><span>d) has</span>
+          </div>
+          <div class="ex-correct">✓ Correct answer: c</div>
+        </div>
+        <div class="ex-col">
+          <div class="ex-q">Vocabulary: &nbsp; I have brown _______.</div>
+          <div class="ex-options">
+            <span>a) nose</span><span>b) arm</span><span>c) ear</span><span>d) eyes</span>
+          </div>
+          <div class="ex-correct">✓ Correct answer: d</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Part I — Sentence Completion</div>
+
+    <!-- Q1 -->
+    <div class="question-block" id="qblock-1">
+      <div class="q-header">
+        <div class="q-num">1</div>
+        <div class="q-text">She _____ very tired after the long bus trip.</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q1" value="A"><span class="option-letter">A</span> were</label>
+        <label class="option-label"><input type="radio" name="q1" value="B"><span class="option-letter">B</span> was</label>
+        <label class="option-label"><input type="radio" name="q1" value="C"><span class="option-letter">C</span> is</label>
+        <label class="option-label"><input type="radio" name="q1" value="D"><span class="option-letter">D</span> be</label>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block" id="qblock-2">
+      <div class="q-header">
+        <div class="q-num">2</div>
+        <div class="q-text">_____ a pharmacy near the hotel?</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q2" value="A"><span class="option-letter">A</span> There are</label>
+        <label class="option-label"><input type="radio" name="q2" value="B"><span class="option-letter">B</span> Is there</label>
+        <label class="option-label"><input type="radio" name="q2" value="C"><span class="option-letter">C</span> Are there</label>
+        <label class="option-label"><input type="radio" name="q2" value="D"><span class="option-letter">D</span> It is</label>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block" id="qblock-3">
+      <div class="q-header">
+        <div class="q-num">3</div>
+        <div class="q-text">They _____ at the office on Friday.</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q3" value="A"><span class="option-letter">A</span> wasn't</label>
+        <label class="option-label"><input type="radio" name="q3" value="B"><span class="option-letter">B</span> were not</label>
+        <label class="option-label"><input type="radio" name="q3" value="C"><span class="option-letter">C</span> not were</label>
+        <label class="option-label"><input type="radio" name="q3" value="D"><span class="option-letter">D</span> isn't</label>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block" id="qblock-4">
+      <div class="q-header">
+        <div class="q-num">4</div>
+        <div class="q-text">The cat jumped _____ the wall into the garden.</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q4" value="A"><span class="option-letter">A</span> to</label>
+        <label class="option-label"><input type="radio" name="q4" value="B"><span class="option-letter">B</span> on</label>
+        <label class="option-label"><input type="radio" name="q4" value="C"><span class="option-letter">C</span> over</label>
+        <label class="option-label"><input type="radio" name="q4" value="D"><span class="option-letter">D</span> off</label>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block" id="qblock-5">
+      <div class="q-header">
+        <div class="q-num">5</div>
+        <div class="q-text">How _____ your holiday in Samaipata?</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q5" value="A"><span class="option-letter">A</span> did</label>
+        <label class="option-label"><input type="radio" name="q5" value="B"><span class="option-letter">B</span> were</label>
+        <label class="option-label"><input type="radio" name="q5" value="C"><span class="option-letter">C</span> was</label>
+        <label class="option-label"><input type="radio" name="q5" value="D"><span class="option-letter">D</span> is</label>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block" id="qblock-6">
+      <div class="q-header">
+        <div class="q-num">6</div>
+        <div class="q-text">We _____ at the beach all afternoon yesterday.</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q6" value="A"><span class="option-letter">A</span> were</label>
+        <label class="option-label"><input type="radio" name="q6" value="B"><span class="option-letter">B</span> was</label>
+        <label class="option-label"><input type="radio" name="q6" value="C"><span class="option-letter">C</span> are</label>
+        <label class="option-label"><input type="radio" name="q6" value="D"><span class="option-letter">D</span> be</label>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-block" id="qblock-7">
+      <div class="q-header">
+        <div class="q-num">7</div>
+        <div class="q-text">She _____ her grandmother last Sunday.</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q7" value="A"><span class="option-letter">A</span> visit</label>
+        <label class="option-label"><input type="radio" name="q7" value="B"><span class="option-letter">B</span> visiting</label>
+        <label class="option-label"><input type="radio" name="q7" value="C"><span class="option-letter">C</span> visits</label>
+        <label class="option-label"><input type="radio" name="q7" value="D"><span class="option-letter">D</span> visited</label>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-block" id="qblock-8">
+      <div class="q-header">
+        <div class="q-num">8</div>
+        <div class="q-text">Hi, Mr. García. _____ is my teacher, Ms. López.</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q8" value="A"><span class="option-letter">A</span> She</label>
+        <label class="option-label"><input type="radio" name="q8" value="B"><span class="option-letter">B</span> He</label>
+        <label class="option-label"><input type="radio" name="q8" value="C"><span class="option-letter">C</span> This</label>
+        <label class="option-label"><input type="radio" name="q8" value="D"><span class="option-letter">D</span> Those</label>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-block" id="qblock-9">
+      <div class="q-header">
+        <div class="q-num">9</div>
+        <div class="q-text">The children ran _____ the park to get home faster.</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q9" value="A"><span class="option-letter">A</span> off</label>
+        <label class="option-label"><input type="radio" name="q9" value="B"><span class="option-letter">B</span> through</label>
+        <label class="option-label"><input type="radio" name="q9" value="C"><span class="option-letter">C</span> on</label>
+        <label class="option-label"><input type="radio" name="q9" value="D"><span class="option-letter">D</span> in</label>
+      </div>
+    </div>
+
+    <!-- PART II -->
+    <div class="subsection-title">Part II — Dialogue Completion</div>
+
+    <div class="directions-box" style="margin-bottom:20px">
+      <div class="dir-label">Directions</div>
+      <p>Read each conversation. Choose the correct answer to complete the dialogue.</p>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-block" id="qblock-10">
+      <div class="q-header">
+        <div class="q-num">10</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="dialogue-box">
+        <div><span class="speaker">A:</span> Where did you go last weekend?</div>
+        <div><span class="speaker">B:</span> <span class="blank">_______________.</span></div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q10" value="A"><span class="option-letter">A</span> I go to the lake every Saturday.</label>
+        <label class="option-label"><input type="radio" name="q10" value="B"><span class="option-letter">B</span> I went to the lake with my family.</label>
+        <label class="option-label"><input type="radio" name="q10" value="C"><span class="option-letter">C</span> Yes, I did go there.</label>
+        <label class="option-label"><input type="radio" name="q10" value="D"><span class="option-letter">D</span> It was very far from here.</label>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-block" id="qblock-11">
+      <div class="q-header">
+        <div class="q-num">11</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="dialogue-box">
+        <div><span class="speaker">A:</span> Was Ana at the meeting yesterday?</div>
+        <div><span class="speaker">B:</span> <span class="blank">_______________.</span></div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q11" value="A"><span class="option-letter">A</span> Yes, she were there all morning.</label>
+        <label class="option-label"><input type="radio" name="q11" value="B"><span class="option-letter">B</span> No, she wasn't. She was at home.</label>
+        <label class="option-label"><input type="radio" name="q11" value="C"><span class="option-letter">C</span> Yes, there was.</label>
+        <label class="option-label"><input type="radio" name="q11" value="D"><span class="option-letter">D</span> No, she isn't here today.</label>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-block" id="qblock-12">
+      <div class="q-header">
+        <div class="q-num">12</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="dialogue-box">
+        <div><span class="speaker">A:</span> <span class="blank">_______________?</span></div>
+        <div><span class="speaker">B:</span> No, there isn't. You have to walk.</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q12" value="A"><span class="option-letter">A</span> Were there many people at the show?</label>
+        <label class="option-label"><input type="radio" name="q12" value="B"><span class="option-letter">B</span> Is there a taxi stand near here?</label>
+        <label class="option-label"><input type="radio" name="q12" value="C"><span class="option-letter">C</span> How do you get to the stadium?</label>
+        <label class="option-label"><input type="radio" name="q12" value="D"><span class="option-letter">D</span> Did you walk to the store?</label>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-block" id="qblock-13">
+      <div class="q-header">
+        <div class="q-num">13</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="dialogue-box">
+        <div><span class="speaker">A:</span> What did you do in La Paz?</div>
+        <div><span class="speaker">B:</span> <span class="blank">_______________.</span></div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q13" value="A"><span class="option-letter">A</span> I walk around the witches' market.</label>
+        <label class="option-label"><input type="radio" name="q13" value="B"><span class="option-letter">B</span> Yes, it was beautiful.</label>
+        <label class="option-label"><input type="radio" name="q13" value="C"><span class="option-letter">C</span> I visited the museums and tried salteñas.</label>
+        <label class="option-label"><input type="radio" name="q13" value="D"><span class="option-letter">D</span> There are many things to do there.</label>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- ============================
+         SECTION II: WRITTEN EXPR.
+         ============================ -->
+    <div class="section-title">II. Written Expression</div>
+
+    <div class="directions-box">
+      <div class="dir-label">Directions</div>
+      <p>Each sentence has four <strong>underlined</strong> words or phrases, marked (A), (B), (C), and (D). Choose the <strong>one underlined word or phrase</strong> that must be changed for the sentence to be correct.</p>
+    </div>
+
+    <div class="example-box" style="margin-bottom:24px">
+      <div class="ex-label">Example</div>
+      <p style="font-size:13px;margin-bottom:8px;">
+        I am George White. I am a <span style="text-decoration:underline">student</span><sup style="font-size:10px;color:var(--blue);font-weight:700">A</sup>. 
+        <span style="text-decoration:underline">He</span><sup style="font-size:10px;color:var(--blue);font-weight:700">B</sup> is not a teacher.
+      </p>
+      <p style="font-size:12px;color:var(--green);font-weight:500;">✓ Answer: B — must be changed to <em>"I am"</em></p>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-block" id="qblock-14">
+      <div class="q-header">
+        <div class="q-num">14</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="we-sentence">
+        Last month, Pedro <span class="ul">go</span><span class="ul-letter">A</span> to Cochabamba <span class="ul">with</span><span class="ul-letter">B</span> his family. They <span class="ul">stayed</span><span class="ul-letter">C</span> in a nice hotel <span class="ul">downtown</span><span class="ul-letter">D</span>.
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q14" value="A"><span class="option-letter">A</span> go</label>
+        <label class="option-label"><input type="radio" name="q14" value="B"><span class="option-letter">B</span> with</label>
+        <label class="option-label"><input type="radio" name="q14" value="C"><span class="option-letter">C</span> stayed</label>
+        <label class="option-label"><input type="radio" name="q14" value="D"><span class="option-letter">D</span> downtown</label>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="question-block" id="qblock-15">
+      <div class="q-header">
+        <div class="q-num">15</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="we-sentence">
+        There <span class="ul">is</span><span class="ul-letter">A</span> many parks and gardens <span class="ul">in</span><span class="ul-letter">B</span> this neighborhood. People <span class="ul">love</span><span class="ul-letter">C</span> to <span class="ul">walk</span><span class="ul-letter">D</span> there.
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q15" value="A"><span class="option-letter">A</span> is</label>
+        <label class="option-label"><input type="radio" name="q15" value="B"><span class="option-letter">B</span> in</label>
+        <label class="option-label"><input type="radio" name="q15" value="C"><span class="option-letter">C</span> love</label>
+        <label class="option-label"><input type="radio" name="q15" value="D"><span class="option-letter">D</span> walk</label>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="question-block" id="qblock-16">
+      <div class="q-header">
+        <div class="q-num">16</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="we-sentence">
+        Maria <span class="ul">walked</span><span class="ul-letter">A</span> across the bridge and <span class="ul">enter</span><span class="ul-letter">B</span> the old market. She <span class="ul">bought</span><span class="ul-letter">C</span> fresh fruit <span class="ul">there</span><span class="ul-letter">D</span>.
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q16" value="A"><span class="option-letter">A</span> walked</label>
+        <label class="option-label"><input type="radio" name="q16" value="B"><span class="option-letter">B</span> enter</label>
+        <label class="option-label"><input type="radio" name="q16" value="C"><span class="option-letter">C</span> bought</label>
+        <label class="option-label"><input type="radio" name="q16" value="D"><span class="option-letter">D</span> there</label>
+      </div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="question-block" id="qblock-17">
+      <div class="q-header">
+        <div class="q-num">17</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="we-sentence">
+        We <span class="ul">was</span><span class="ul-letter">A</span> at the concert last Friday. The music <span class="ul">was</span><span class="ul-letter">B</span> amazing and very <span class="ul">loud</span><span class="ul-letter">C</span>. Everyone <span class="ul">enjoyed</span><span class="ul-letter">D</span> it.
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q17" value="A"><span class="option-letter">A</span> was</label>
+        <label class="option-label"><input type="radio" name="q17" value="B"><span class="option-letter">B</span> was</label>
+        <label class="option-label"><input type="radio" name="q17" value="C"><span class="option-letter">C</span> loud</label>
+        <label class="option-label"><input type="radio" name="q17" value="D"><span class="option-letter">D</span> enjoyed</label>
+      </div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="question-block" id="qblock-18">
+      <div class="q-header">
+        <div class="q-num">18</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="we-sentence">
+        He <span class="ul">jumped</span><span class="ul-letter">A</span> over the fence and then <span class="ul">run</span><span class="ul-letter">B</span> around the garden. His dog <span class="ul">followed</span><span class="ul-letter">C</span> him <span class="ul">everywhere</span><span class="ul-letter">D</span>.
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q18" value="A"><span class="option-letter">A</span> jumped</label>
+        <label class="option-label"><input type="radio" name="q18" value="B"><span class="option-letter">B</span> run</label>
+        <label class="option-label"><input type="radio" name="q18" value="C"><span class="option-letter">C</span> followed</label>
+        <label class="option-label"><input type="radio" name="q18" value="D"><span class="option-letter">D</span> everywhere</label>
+      </div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="question-block" id="qblock-19">
+      <div class="q-header">
+        <div class="q-num">19</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="we-sentence">
+        Florencia <span class="ul">travel</span><span class="ul-letter">A</span> to Argentina last summer. She <span class="ul">saw</span><span class="ul-letter">B</span> many beautiful places and <span class="ul">ate</span><span class="ul-letter">C</span> great <span class="ul">food</span><span class="ul-letter">D</span>.
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q19" value="A"><span class="option-letter">A</span> travel</label>
+        <label class="option-label"><input type="radio" name="q19" value="B"><span class="option-letter">B</span> saw</label>
+        <label class="option-label"><input type="radio" name="q19" value="C"><span class="option-letter">C</span> ate</label>
+        <label class="option-label"><input type="radio" name="q19" value="D"><span class="option-letter">D</span> food</label>
+      </div>
+    </div>
+
+    <!-- Q20 -->
+    <div class="question-block" id="qblock-20">
+      <div class="q-header">
+        <div class="q-num">20</div>
+        <div class="q-pts">1.5 pts</div>
+      </div>
+      <div class="we-sentence">
+        <span class="ul">Is</span><span class="ul-letter">A</span> there a bus to the airport? Yes, there <span class="ul">were</span><span class="ul-letter">B</span>. <span class="ul">Take</span><span class="ul-letter">C</span> it at the main <span class="ul">terminal</span><span class="ul-letter">D</span>.
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q20" value="A"><span class="option-letter">A</span> Is</label>
+        <label class="option-label"><input type="radio" name="q20" value="B"><span class="option-letter">B</span> were</label>
+        <label class="option-label"><input type="radio" name="q20" value="C"><span class="option-letter">C</span> Take</label>
+        <label class="option-label"><input type="radio" name="q20" value="D"><span class="option-letter">D</span> terminal</label>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- ============================
+         SECTION III: READING
+         ============================ -->
+    <div class="section-title">III. Reading</div>
+
+    <div class="subsection-title">Part I — Read the blog post. Choose the correct answer.</div>
+
+    <div class="reading-passage">
+      <h3><small>Blog Post</small>My First Time in Cusco</h3>
+      <p>Last year, my cousin Carlos and I traveled to Cusco, Peru. It was our first trip outside of Bolivia, and we were both very excited. We took a bus from Santa Cruz to La Paz, and then we flew to Cusco. The flight was short, but the altitude surprised us a lot. When we stepped off the plane, I felt dizzy and tired.</p>
+      <p>Cusco is a wonderful city. There are many amazing things to see, like old churches, colorful markets, and ancient ruins. On our first morning, we walked through the Plaza de Armas, the main square. There were tourists from all over the world taking photos and exploring the area.</p>
+      <p>One afternoon, we walked across a small bridge and got lost in a narrow street. We did not know how to get back to our hotel. I was nervous, but a kind local woman helped us. She walked us past the market and around a fountain until we found our hotel.</p>
+      <p>I learned an important lesson on that trip. When you visit a new city, always look for something easy to recognize — like a tall building, a river, or a big square. That way, if you get lost, you can always find your way back.</p>
+    </div>
+
+    <!-- R1 -->
+    <div class="question-block" id="qblock-r1">
+      <div class="q-header">
+        <div class="q-num">1</div>
+        <div class="q-text">What is the main idea of the blog post?</div>
+        <div class="q-pts">2 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="r1" value="A"><span class="option-letter">A</span> Getting lost in a new city is always dangerous.</label>
+        <label class="option-label"><input type="radio" name="r1" value="B"><span class="option-letter">B</span> Carlos and the writer had a terrible experience in Cusco.</label>
+        <label class="option-label"><input type="radio" name="r1" value="C"><span class="option-letter">C</span> A traveler learned a useful lesson on a trip to Cusco.</label>
+        <label class="option-label"><input type="radio" name="r1" value="D"><span class="option-letter">D</span> Cusco is the most beautiful city in South America.</label>
+      </div>
+    </div>
+
+    <!-- R2 -->
+    <div class="question-block" id="qblock-r2">
+      <div class="q-header">
+        <div class="q-num">2</div>
+        <div class="q-text">Which sentence from the blog post gives an example of something?</div>
+        <div class="q-pts">2 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="r2" value="A"><span class="option-letter">A</span> Last year, my cousin Carlos and I traveled to Cusco, Peru.</label>
+        <label class="option-label"><input type="radio" name="r2" value="B"><span class="option-letter">B</span> There are many amazing things to see, like old churches, colorful markets, and ancient ruins.</label>
+        <label class="option-label"><input type="radio" name="r2" value="C"><span class="option-letter">C</span> I was nervous, but a kind local woman helped us.</label>
+        <label class="option-label"><input type="radio" name="r2" value="D"><span class="option-letter">D</span> We took a bus from Santa Cruz to La Paz, and then we flew to Cusco.</label>
+      </div>
+    </div>
+
+    <!-- READING 2 -->
+    <div class="subsection-title" style="margin-top:32px">Part II — Read the blog post. Choose the correct answer.</div>
+
+    <div class="reading-passage">
+      <h3><small>Blog Post</small>"I Deliver Flowers for a Living"</h3>
+      <p><strong>Sofia Campos:</strong> My job is unusual, but I love it. Every morning, I wake up at 4:00 a.m. and go to the flower market. I pick the freshest flowers and load them into my van. Then I spend all day driving around the city and delivering flowers to people.</p>
+      <p>People often ask me, "Is it hard work?" The answer is: yes and no. It is hard because I wake up very early and I walk a lot. But it is wonderful because I make people happy. I bring flowers to birthdays, weddings, and hospitals. When I walk into a hospital room with flowers, the patients always smile.</p>
+      <p>The most interesting part of my job is delivering flowers to people who don't know who sent them. Sometimes I ring the doorbell and hand over the flowers, and the person is completely surprised. It makes me feel great.</p>
+      <p>Last month, I delivered flowers to over 300 people. I drove across the city, went through busy streets, and climbed up four floors of stairs because the elevator was broken. But when the woman opened the door and saw the flowers, she cried happy tears. That moment was worth it.</p>
+      <p>I love my job because every day is different. If you are looking for a job, think about what makes you happy — not just the money.</p>
+    </div>
+
+    <!-- R3 -->
+    <div class="question-block" id="qblock-r3">
+      <div class="q-header">
+        <div class="q-num">3</div>
+        <div class="q-text">What is the main idea of the blog post?</div>
+        <div class="q-pts">2 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="r3" value="A"><span class="option-letter">A</span> Flowers are the best gift for any occasion.</label>
+        <label class="option-label"><input type="radio" name="r3" value="B"><span class="option-letter">B</span> Sofia has an unusual job that she finds meaningful and enjoyable.</label>
+        <label class="option-label"><input type="radio" name="r3" value="C"><span class="option-letter">C</span> Waking up early is the hardest part of any job.</label>
+        <label class="option-label"><input type="radio" name="r3" value="D"><span class="option-letter">D</span> Delivering flowers is a very dangerous job.</label>
+      </div>
+    </div>
+
+    <!-- R4 -->
+    <div class="question-block" id="qblock-r4">
+      <div class="q-header">
+        <div class="q-num">4</div>
+        <div class="q-text">Which sentence is NOT correct according to the blog post?</div>
+        <div class="q-pts">2 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="r4" value="A"><span class="option-letter">A</span> Sofia wakes up at 4:00 a.m. every morning.</label>
+        <label class="option-label"><input type="radio" name="r4" value="B"><span class="option-letter">B</span> Sofia only delivers flowers to hospitals.</label>
+        <label class="option-label"><input type="radio" name="r4" value="C"><span class="option-letter">C</span> Sofia delivered flowers to over 300 people last month.</label>
+        <label class="option-label"><input type="radio" name="r4" value="D"><span class="option-letter">D</span> Sofia loves her job.</label>
+      </div>
+    </div>
+
+    <!-- R5 -->
+    <div class="question-block" id="qblock-r5">
+      <div class="q-header">
+        <div class="q-num">5</div>
+        <div class="q-text">What does Sofia do first when she starts her workday?</div>
+        <div class="q-pts">2 pts</div>
+      </div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="r5" value="A"><span class="option-letter">A</span> She drives to the flower market and buys vegetables.</label>
+        <label class="option-label"><input type="radio" name="r5" value="B"><span class="option-letter">B</span> She goes to the flower market and picks the freshest flowers.</label>
+        <label class="option-label"><input type="radio" name="r5" value="C"><span class="option-letter">C</span> She opens a flower shop and waits for customers.</label>
+        <label class="option-label"><input type="radio" name="r5" value="D"><span class="option-letter">D</span> She calls customers to tell them about the flowers.</label>
+      </div>
+    </div>
+
+    <!-- SCORE AREA -->
+    <div class="score-area">
+      <p style="font-size:14px;font-weight:500;color:var(--gray-800);margin-bottom:16px;">Ready to check your answers?</p>
+      <button class="btn-submit" onclick="gradeTest()">Submit & Check Answers</button>
+      <button class="btn-reset" onclick="resetTest()">Reset</button>
+      <p class="footer-note">All correct answers will be highlighted in green.</p>
+
+      <div class="score-result" id="score-result">
+        <div class="score-number" id="score-num">0</div>
+        <div class="score-fraction" id="score-frac">out of 40 points</div>
+        <div id="score-grade-badge"></div>
+        <div class="breakdown" id="score-breakdown"></div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+</div><!-- /page -->
+
+<script>
+var answers = {
+  q1:'B', q2:'B', q3:'B', q4:'C', q5:'C',
+  q6:'A', q7:'D', q8:'C', q9:'B',
+  q10:'B', q11:'B', q12:'B', q13:'C',
+  q14:'A', q15:'A', q16:'B', q17:'A', q18:'B', q19:'A', q20:'B',
+  r1:'C', r2:'B', r3:'B', r4:'B', r5:'B'
+};
+
+var pts = {
+  q1:1.5,q2:1.5,q3:1.5,q4:1.5,q5:1.5,q6:1.5,q7:1.5,q8:1.5,q9:1.5,
+  q10:1.5,q11:1.5,q12:1.5,q13:1.5,
+  q14:1.5,q15:1.5,q16:1.5,q17:1.5,q18:1.5,q19:1.5,q20:1.5,
+  r1:2,r2:2,r3:2,r4:2,r5:2
+};
+
+function gradeTest() {
+  var total = 0;
+  var structVoc = 0;
+  var written = 0;
+  var reading = 0;
+
+  for (var key in answers) {
+    var radios = document.querySelectorAll('input[name="' + key + '"]');
+    var selected = null;
+    var labels = [];
+
+    radios.forEach(function(r) {
+      var lbl = r.closest('.option-label');
+      labels.push({radio: r, label: lbl, val: r.value});
+      if (r.checked) selected = r.value;
+    });
+
+    var correct = answers[key];
+
+    labels.forEach(function(item) {
+      item.label.classList.remove('correct','incorrect','show-correct');
+      if (item.val === correct) {
+        item.label.classList.add('show-correct');
+      }
+      if (selected && item.val === selected && selected !== correct) {
+        item.label.classList.add('incorrect');
+      }
+      if (selected && item.val === selected && selected === correct) {
+        item.label.classList.remove('show-correct');
+        item.label.classList.add('correct');
+      }
+    });
+
+    if (selected === correct) {
+      var p = pts[key];
+      total += p;
+      if (key.indexOf('r') === 0) reading += p;
+      else if (key.indexOf('q') === 0) {
+        var num = parseInt(key.replace('q',''));
+        if (num <= 13) structVoc += p;
+        else written += p;
+      }
+    }
+  }
+
+  total = Math.round(total * 10) / 10;
+  structVoc = Math.round(structVoc * 10) / 10;
+  written = Math.round(written * 10) / 10;
+  reading = Math.round(reading * 10) / 10;
+
+  document.getElementById('score-num').textContent = total;
+  document.getElementById('score-frac').textContent = 'out of 40 points';
+
+  var pct = (total / 40) * 100;
+  var badge = document.getElementById('score-grade-badge');
+  var gradeText, gradeClass;
+  if (pct >= 90) { gradeText = 'Excellent — A'; gradeClass = 'grade-a'; }
+  else if (pct >= 75) { gradeText = 'Good — B'; gradeClass = 'grade-b'; }
+  else if (pct >= 60) { gradeText = 'Satisfactory — C'; gradeClass = 'grade-c'; }
+  else { gradeText = 'Needs improvement — D'; gradeClass = 'grade-d'; }
+
+  badge.innerHTML = '<span class="score-grade ' + gradeClass + '">' + gradeText + '</span>';
+
+  document.getElementById('score-breakdown').innerHTML =
+    '<div class="breakdown-item"><strong>' + structVoc + '</strong>Structure &amp; Voc<br><small>/ 19.5</small></div>' +
+    '<div class="breakdown-item"><strong>' + written + '</strong>Written Expr.<br><small>/ 10.5</small></div>' +
+    '<div class="breakdown-item"><strong>' + reading + '</strong>Reading<br><small>/ 10</small></div>';
+
+  document.getElementById('score-result').classList.add('visible');
+  document.getElementById('score-result').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetTest() {
+  var allRadios = document.querySelectorAll('input[type="radio"]');
+  allRadios.forEach(function(r) { r.checked = false; });
+  var allLabels = document.querySelectorAll('.option-label');
+  allLabels.forEach(function(l) { l.classList.remove('correct','incorrect','show-correct'); });
+  document.getElementById('score-result').classList.remove('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
